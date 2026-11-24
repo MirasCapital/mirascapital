@@ -2,6 +2,7 @@
 
 import { useEffect } from "react"
 import Lenis from "lenis"
+import "lenis/dist/lenis.css"
 
 /**
  * Site-wide inertia scrolling via Lenis — the "smooth" half of the free/smooth

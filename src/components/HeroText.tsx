@@ -2,13 +2,12 @@
 
 import { ArrowDownRight } from "@phosphor-icons/react"
 import { motion, useReducedMotion } from "motion/react"
-
-const EASE = [0.16, 1, 0.3, 1] as const
+import { EASE_OUT } from "@/lib/motion"
 
 export function HeroText() {
   const reduce = useReducedMotion() ?? false
   const transition = (delay: number) =>
-    reduce ? { duration: 0 } : { duration: 0.9, delay, ease: EASE }
+    reduce ? { duration: 0 } : { duration: 0.9, delay, ease: EASE_OUT }
 
   return (
     <div className="flex min-h-[calc(100dvh-7rem)] flex-col justify-between pt-[13vh] sm:pt-[16vh]">

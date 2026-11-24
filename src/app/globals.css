@@ -12,7 +12,8 @@
   --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-dm-sans);
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Keep in sync with EASE_OUT in src/lib/motion.ts. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
@@ -21,8 +22,9 @@
   background: #001323;
 }
 
+/* No `scroll-behavior: smooth` here: Lenis (SmoothScroll) owns smooth
+   scrolling, and the native setting fights it. */
 html {
-  scroll-behavior: smooth;
   background: #001323;
 }
 
@@ -87,10 +89,6 @@ textarea:-webkit-autofill:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

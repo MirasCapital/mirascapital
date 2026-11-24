@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { animate, useInView, useReducedMotion } from "motion/react"
+import { EASE_OUT } from "@/lib/motion"
 import { Reveal } from "./Reveal"
 
 export type Stat = {
@@ -14,11 +15,13 @@ export type Stat = {
 /**
  * Counts from 0 to `value` the first time it scrolls into view. Until then
  * (and under reduced motion, or pre-hydration) it shows the final value, so
- * the number is never wrong — it only ever animates while being watched.
+ * the number is never wrong — the static HTML crawlers read says "50+", not
+ * "0+". The trigger matches Reveal's 0.3 threshold so the drop to 0 happens as
+ * the fade-in starts, while the number is still invisible.
  */
 function CountUp({ value, prefix = "", suffix = "" }: Omit<Stat, "label">) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const inView = useInView(ref, { once: true, amount: 0.3 })
   const reduce = useReducedMotion()
   const [n, setN] = useState(value)
 
@@ -26,7 +29,7 @@ function CountUp({ value, prefix = "", suffix = "" }: Omit<Stat, "label">) {
     if (!inView || reduce) return
     const controls = animate(0, value, {
       duration: 1.8,
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE_OUT,
       onUpdate: (v) => setN(Math.round(v)),
     })
     return () => controls.stop()
@@ -47,7 +50,7 @@ export function Stats({ stats, once = true }: { stats: Stat[]; once?: boolean })
     <div className="mt-20 grid grid-cols-1 gap-10 border-t border-cloud/12 pt-10 sm:mt-28 sm:grid-cols-4 sm:gap-6 sm:pt-12">
       {stats.map((s, i) => (
         <Reveal key={s.label} delay={i * 0.08} once={once}>
-          <div className="text-5xl font-medium leading-none tracking-[-0.05em] text-cloud sm:text-6xl lg:text-7xl">
+          <div className="text-5xl font-medium leading-none tracking-[-0.05em] text-cloud tabular-nums sm:text-6xl lg:text-7xl">
             <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
           </div>
           <div className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-cloud/45">

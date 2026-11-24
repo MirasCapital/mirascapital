@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
+import { EASE_OUT } from "@/lib/motion"
 
 const images = [
   {
@@ -47,33 +48,39 @@ export function ArchitecturalSeries() {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {images.map((image, index) => {
-        const isActive = index === active
+      {/* The active image sits above the rest, so every change — including
+          the wrap from last to first — wipes the new image in on top. The
+          isolated wrapper keeps those z-indexes below the gradient overlay. */}
+      <div className="absolute inset-0 isolate">
+        {images.map((image, index) => {
+          const isActive = index === active
 
-        return (
-          <motion.div
-            key={image.src}
-            aria-hidden={!isActive}
-            initial={false}
-            animate={
-              isActive
-                ? { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }
-                : { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }
-            }
-            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={image.src}
-              alt={isActive ? image.alt : ""}
-              fill
-              priority={index === 0}
-              sizes="(min-width: 1536px) 720px, (min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        )
-      })}
+          return (
+            <motion.div
+              key={image.src}
+              aria-hidden={!isActive}
+              style={{ zIndex: isActive ? 1 : 0 }}
+              initial={false}
+              animate={
+                isActive
+                  ? { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }
+                  : { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }
+              }
+              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE_OUT }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={image.src}
+                alt={isActive ? image.alt : ""}
+                fill
+                priority={index === 0}
+                sizes="(min-width: 1536px) 720px, (min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </motion.div>
+          )
+        })}
+      </div>
 
       <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(5,8,11,0.58)_100%)]" />
       {!reduce && (

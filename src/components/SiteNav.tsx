@@ -43,7 +43,7 @@ export function SiteNav() {
     <header
       className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-200 ${
         scrolled
-          ? "border-cloud/10 bg-ink/82 backdrop-blur-xl"
+          ? "border-cloud/10 bg-ink/82 backdrop-blur-lg"
           : "border-transparent bg-transparent"
       }`}
     >
@@ -53,7 +53,7 @@ export function SiteNav() {
           translate="no"
           aria-hidden={!showWordmark}
           tabIndex={showWordmark ? 0 : -1}
-          className={`font-display text-base font-bold uppercase leading-none tracking-[0.045em] text-cloud transition-[opacity,transform] duration-200 ease-out sm:text-lg ${
+          className={`font-display text-base font-bold uppercase leading-none tracking-[0.045em] text-cloud transition-[opacity,translate] duration-200 ease-out sm:text-lg ${
             showWordmark
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-1.5 opacity-0"

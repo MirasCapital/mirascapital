@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { motion, useReducedMotion } from "motion/react"
+import { EASE_OUT } from "@/lib/motion"
 
 export type Deal = {
   logo: string
@@ -151,7 +152,7 @@ export function TransactionCards({ transactions }: { transactions: Deal[] }) {
             initial={{ opacity: 0, transform: "translateY(18px)" }}
             whileInView={{ opacity: 1, transform: "translateY(0px)" }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.55, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+            transition={reduce ? { duration: 0 } : { duration: 0.55, delay: index * 0.07, ease: EASE_OUT }}
           >
             <Tombstone deal={deal} />
           </motion.div>
