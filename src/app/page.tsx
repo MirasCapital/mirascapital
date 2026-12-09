@@ -26,6 +26,14 @@ const transactions: Deal[] = [
     counterAlt: "Murray River Pet Food",
     year: "2025",
   },
+  {
+    logo: "/Deals/Measurem.png",
+    alt: "Measurem",
+    type: "has raised capital from",
+    counter: "/Deals/Aura.png",
+    counterAlt: "Aura Group",
+    year: "2026",
+  },
 ]
 
 const stats: Stat[] = [

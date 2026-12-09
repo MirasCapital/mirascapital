@@ -144,11 +144,12 @@ export function TransactionCards({ transactions }: { transactions: Deal[] }) {
   return (
     <div className="mt-16 lg:mt-24">
       <MobileCarousel transactions={transactions} />
-      <div className="tombstone-grid mx-auto hidden max-w-[920px] gap-6 sm:grid sm:grid-cols-2 lg:gap-8">
+      {/* Flex-wrap rather than grid so a leftover card on the last row is centred. */}
+      <div className="tombstone-grid mx-auto hidden max-w-[920px] flex-wrap justify-center gap-6 sm:flex lg:gap-8">
         {transactions.map((deal, index) => (
           <motion.div
             key={deal.alt}
-            className="w-full"
+            className="w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-2rem)/2)]"
             initial={{ opacity: 0, transform: "translateY(18px)" }}
             whileInView={{ opacity: 1, transform: "translateY(0px)" }}
             viewport={{ once: true, amount: 0.3 }}

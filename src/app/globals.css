@@ -73,8 +73,11 @@ textarea:-webkit-autofill:focus {
 @media (min-width: 1600px) {
   .tombstone-grid {
     max-width: 1440px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
+  }
+
+  .tombstone-grid > * {
+    width: calc((100% - 3 * 24px) / 4);
   }
 }
 
