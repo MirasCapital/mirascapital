@@ -64,6 +64,9 @@ export const metadata: Metadata = {
     description: "Independent advice and aligned investment for Australian businesses.",
     images: ["/miras-cover-art.png"],
   },
+  other: {
+    "business-profile-verification": "8ET2agYB1rC-r7f2Ws5QxfY94w1_eJjAECCLpDDXIVY",
+  },
 }
 
 export const viewport = {
