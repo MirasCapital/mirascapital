@@ -71,7 +71,13 @@ const structuredData = {
       logo: "https://www.mirascapital.com/android-chrome-512x512.png",
       image: "https://www.mirascapital.com/miras-cover-art.png",
       description:
-        "Miras Capital is an independent advisory and investment firm specialising in mergers and acquisitions, capital raisings, industry roll-ups and strategic advisory services.",
+        "Miras Capital is an independent advisory and investment firm based in Sydney, specialising in mergers and acquisitions, capital raisings, industry roll-ups and strategic advisory services for businesses across Australia. It advises founder-owned and family businesses, private equity and listed companies on transactions from $10m to $1bn in enterprise value.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Sydney",
+        addressRegion: "NSW",
+        addressCountry: "AU",
+      },
       areaServed: { "@type": "Country", name: "Australia" },
       knowsAbout: [
         "Mergers and acquisitions",
@@ -79,6 +85,11 @@ const structuredData = {
         "Industry roll-ups",
         "Strategic advisory",
         "Divestments",
+        "Technology",
+        "Healthcare",
+        "Consumer",
+        "Business services",
+        "General industrials",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -138,7 +149,7 @@ export default function Home() {
                 We work alongside business owners, boards and investors when the decisions carry lasting consequences, bringing senior attention, commercial judgement and an investor mindset to every engagement.
               </p>
               <p className="mt-7 text-[1.05rem] leading-[1.7] tracking-[-0.005em] text-cloud/72 sm:text-xl">
-                Our advice is shaped around each business and its ambitions, with experienced involvement from the first strategic question through to completion.
+                Our advice is shaped around each business and its ambitions, with experienced involvement from the first strategic question through to completion. We advise on transactions from $10m to $1bn in enterprise value across technology, healthcare, consumer, business services and general industrials.
               </p>
             </div>
           </Reveal>
@@ -159,7 +170,7 @@ export default function Home() {
                 <span className="whitespace-nowrap">Senior-led</span> advice. Investor mindset.
               </h2>
               <p className="mt-8 max-w-[38rem] text-[1.05rem] leading-[1.7] tracking-[-0.005em] text-cloud/68 sm:text-[1.2rem]">
-                We bring direct, experienced judgement to consequential business decisions. Every engagement is shaped around the opportunity, never a standard template.
+                We bring direct, experienced judgement to consequential business decisions. Every engagement is shaped around the opportunity, never a standard template. Our clients include founder-owned and family businesses, private equity and listed companies.
               </p>
             </Reveal>
 

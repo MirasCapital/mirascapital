@@ -1,6 +1,13 @@
 # Miras Capital
 
-> Miras Capital is an independent advisory and investment firm in Australia specialising in mergers and acquisitions, capital raisings, industry roll-ups and strategic advisory services. It works alongside business owners, boards and investors, with senior-led involvement from the first strategic question through to completion.
+> Miras Capital is an independent advisory and investment firm based in Sydney, specialising in mergers and acquisitions, capital raisings, industry roll-ups and strategic advisory services for businesses across Australia. It works alongside business owners, boards and investors, with senior-led involvement from the first strategic question through to completion.
+
+## At a glance
+
+- Location: Sydney, New South Wales. Advises businesses anywhere in Australia.
+- Transaction size: $10m to $1bn in enterprise value.
+- Sectors: technology, healthcare, consumer, business services and general industrials.
+- Clients: founder-owned businesses, family businesses, private equity and listed companies.
 
 ## Services
 

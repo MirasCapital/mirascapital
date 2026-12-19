@@ -29,13 +29,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mirascapital.com"),
   title: "Miras Capital | Independent Advisory and Investment",
   description:
-    "Miras Capital is an independent advisory and investment firm specialising in mergers & acquisitions, capital raisings, industry roll-ups and strategic advisory services.",
+    "Miras Capital is an independent advisory and investment firm based in Sydney, specialising in mergers & acquisitions, capital raisings, industry roll-ups and strategic advisory services for businesses across Australia.",
   keywords: [
     "Miras Capital",
     "mergers and acquisitions",
+    "M&A adviser Sydney",
     "capital raising",
     "strategic advisory",
     "independent advisory",
+    "Sydney",
     "Australia",
   ],
   authors: [{ name: "Miras Capital" }],
@@ -54,14 +56,14 @@ export const metadata: Metadata = {
     url: "https://www.mirascapital.com",
     title: "Miras Capital",
     description:
-      "Independent advisory and investment firm. M&A, capital raisings, industry roll-ups and strategic advice.",
+      "Independent advisory and investment firm based in Sydney. M&A, capital raisings, industry roll-ups and strategic advice for businesses across Australia.",
     siteName: "Miras Capital",
     images: [{ url: "/miras-cover-art.png", width: 1627, height: 670, alt: "Miras Capital cover artwork" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Miras Capital",
-    description: "Independent advice and aligned investment for Australian businesses.",
+    description: "Sydney-based independent advice and aligned investment for Australian businesses.",
     images: ["/miras-cover-art.png"],
   },
   other: {

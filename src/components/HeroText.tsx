@@ -39,7 +39,7 @@ export function HeroText() {
 
         <div className="md:pl-4 lg:col-span-4 lg:col-start-8 lg:pl-0">
           <p className="max-w-[34rem] text-sm leading-relaxed text-cloud/76 sm:text-base">
-            Miras Capital is an independent advisory and investment firm specialising in mergers and acquisitions, capital raisings, industry roll-ups and strategic advisory services.
+            Miras Capital is an independent advisory and investment firm based in Sydney, specialising in mergers and acquisitions, capital raisings, industry roll-ups and strategic advisory services for businesses across Australia.
           </p>
           <a
             href="#contact"
