@@ -79,6 +79,13 @@ const structuredData = {
         addressCountry: "AU",
       },
       areaServed: { "@type": "Country", name: "Australia" },
+      employee: {
+        "@type": "Person",
+        "@id": "https://www.mirascapital.com/#nihat-engel",
+        name: "Nihat Engel",
+        sameAs: ["https://www.linkedin.com/in/nihatengel/"],
+        worksFor: { "@id": "https://www.mirascapital.com/#organization" },
+      },
       knowsAbout: [
         "Mergers and acquisitions",
         "Capital raising",
